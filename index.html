@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#faf6f0">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>开口有数 · 说不出口的话，这里都有标准答案</title>
+<meta name="description" content="119 条场景话术：职场沟通、拒绝、道歉、情侣、亲戚长辈、家校、销售催款、朋友圈、祝福。选场景、选对象、选语气，一键复制。">
+<style>
+  :root{
+    --bg:#faf6f0;
+    --card:#ffffff;
+    --ink:#241f1a;
+    --sub:#8d8175;
+    --faint:#b3a696;
+    --line:#eee5d9;
+    --accent:#d9502a;
+    --accent-2:#ee7f45;
+    --accent-soft:#fbeae3;
+    --r:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;overflow-x:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+    padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  }
+  body::before{
+    content:'';position:fixed;top:0;left:0;right:0;height:360px;pointer-events:none;z-index:0;
+    background:radial-gradient(62% 78% at 50% 0%, #fde9df 0%, rgba(253,233,223,0) 72%);
+  }
+  .app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:24px 16px 0}
+
+  /* ---------- 头部 ---------- */
+  header{text-align:center;margin-bottom:18px}
+  .brand{
+    font-size:27px;font-weight:800;letter-spacing:3px;line-height:1.2;
+    background:linear-gradient(135deg,#d9502a,#e8863f);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .tagline{font-size:13px;color:var(--sub);margin:7px 0 17px;letter-spacing:.5px}
+
+  .search{
+    display:flex;align-items:center;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:0 14px;box-shadow:0 3px 14px rgba(120,90,60,.06);
+  }
+  .search svg{flex:0 0 auto;width:17px;height:17px;stroke:#bdb0a2;fill:none;stroke-width:2}
+  .search input{
+    flex:1;min-width:0;border:0;outline:0;background:transparent;
+    padding:13px 10px;font-size:14.5px;color:var(--ink);font-family:inherit;
+  }
+  .search input::placeholder{color:#c0b3a5}
+
+  /* ---------- 场景条 ---------- */
+  .scenes{display:flex;gap:8px;overflow-x:auto;padding:16px 0 12px;scrollbar-width:none}
+  .scenes::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+  .scene-chip{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#5c5249;
+    padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;
+    white-space:nowrap;transition:.18s;font-family:inherit;
+  }
+  .scene-chip.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 4px 12px rgba(36,31,26,.18)}
+
+  /* ---------- 筛选 ---------- */
+  .filters{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+  .filter-row{display:flex;align-items:center;gap:9px}
+  .filter-label{flex:0 0 auto;font-size:11.5px;color:var(--faint);width:24px;letter-spacing:1px}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none}
+  .chip{
+    flex:0 0 auto;padding:4px 11px;border-radius:999px;font-size:12px;
+    background:#fff;border:1px solid var(--line);color:#7a6f63;cursor:pointer;
+    font-family:inherit;transition:.15s;
+  }
+  .chip.on{background:var(--accent-soft);border-color:#f0bfae;color:var(--accent);font-weight:600}
+
+  /* ---------- 统计行 ---------- */
+  .meta{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px;font-size:12.5px;color:var(--sub)}
+  .meta-actions{display:flex;gap:6px}
+  .mini{
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:4px 11px;font-size:12px;color:var(--sub);cursor:pointer;font-family:inherit;
+  }
+  .mini.on{color:var(--accent);border-color:#f0bfae;background:var(--accent-soft)}
+
+  /* ---------- 卡片 ---------- */
+  .card{
+    position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--r);padding:15px 15px 11px;margin-bottom:11px;
+    box-shadow:0 2px 10px rgba(120,90,60,.045);
+    transition:box-shadow .25s;
+  }
+  .card.flash{animation:flash 1.2s ease}
+  @keyframes flash{
+    0%,100%{box-shadow:0 2px 10px rgba(120,90,60,.045)}
+    28%{box-shadow:0 0 0 3px #f6c9b6}
+  }
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+  .tag{font-size:10.5px;padding:2px 8px;border-radius:6px;background:#f7f1e9;color:#9a8c7c;letter-spacing:.3px;white-space:nowrap}
+  .tag.scene{background:var(--accent-soft);color:#bf5537}
+  .txt{
+    margin:0;font-size:15px;line-height:1.9;color:#2c2621;
+    letter-spacing:.2px;word-break:break-word;
+  }
+  .txt::before{content:'\201C';color:#e8b9a6;font-weight:700;margin-right:1px}
+  .txt::after{content:'\201D';color:#e8b9a6;font-weight:700;margin-left:1px}
+  .card-bot{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:10px;padding-top:9px;border-top:1px dashed #f2e9df;
+  }
+  .heart{background:none;border:0;font-size:15px;color:#dccfc1;cursor:pointer;padding:2px 6px;line-height:1}
+  .heart.on{color:var(--accent)}
+  .copy{
+    background:var(--ink);color:#fff;border:0;border-radius:999px;
+    padding:6px 17px;font-size:12.5px;cursor:pointer;font-family:inherit;
+    letter-spacing:.6px;transition:transform .12s;
+  }
+  .copy:active{transform:scale(.95)}
+
+  /* 锁定态 */
+  .card.locked .txt{filter:blur(5.5px);user-select:none;opacity:.72}
+  .card.locked .tags{opacity:.6}
+  .lockmask{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    border-radius:var(--r);
+    background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.5) 42%,rgba(255,255,255,.15));
+  }
+  .lockbtn{
+    background:#fff;border:1px solid #f0ddcf;color:var(--accent);
+    padding:8px 19px;border-radius:999px;font-size:13px;font-weight:600;
+    cursor:pointer;font-family:inherit;box-shadow:0 4px 16px rgba(217,80,42,.15);
+  }
+
+  /* ---------- 空态 / 页脚 ---------- */
+  .empty{text-align:center;padding:56px 20px;color:var(--faint);font-size:13.5px;line-height:2}
+  .empty b{display:block;font-size:32px;margin-bottom:8px;opacity:.5}
+  .foot{text-align:center;font-size:11.5px;color:var(--faint);padding:18px 0 6px;line-height:1.9}
+
+  /* ---------- 底部支付条 ---------- */
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.9);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+  }
+  .bar-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:14px}
+  .bar-info{flex:1;min-width:0}
+  .bar-line{font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-line b{color:var(--ink);font-size:13px}
+  .progress{height:4px;background:#f1e8de;border-radius:99px;margin-top:6px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e2522c,#f0904f);border-radius:99px;transition:width .5s}
+  .buy{
+    flex:0 0 auto;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+    border:0;border-radius:999px;padding:11px 21px;font-size:14px;font-weight:700;
+    font-family:inherit;cursor:pointer;letter-spacing:.5px;
+    box-shadow:0 6px 18px rgba(226,82,44,.28);transition:transform .12s;
+  }
+  .buy:active{transform:scale(.96)}
+  .done{flex:0 0 auto;font-size:12.5px;color:#4c9a6a;font-weight:600;background:#eef8f1;border:1px solid #cfe9d8;border-radius:999px;padding:8px 15px}
+
+  /* ---------- 弹窗 ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(30,24,18,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+    opacity:0;pointer-events:none;transition:opacity .22s;
+  }
+  .modal.show{opacity:1;pointer-events:auto}
+  .modal-card{
+    width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;
+    padding:26px 22px calc(26px + env(safe-area-inset-bottom));position:relative;
+    transform:translateY(24px);transition:transform .3s cubic-bezier(.2,.9,.3,1);
+  }
+  .modal.show .modal-card{transform:translateY(0)}
+  @media(min-width:600px){
+    .modal{align-items:center;padding:20px}
+    .modal-card{border-radius:22px}
+  }
+  .modal-x{
+    position:absolute;top:13px;right:14px;background:none;border:0;
+    font-size:25px;line-height:1;color:#cfc2b3;cursor:pointer;padding:4px 8px;
+  }
+  .badge{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;margin-bottom:11px}
+  .modal h3{margin:0 0 7px;font-size:19px;letter-spacing:.5px}
+  .modal .desc{margin:0 0 18px;font-size:13px;color:var(--sub);line-height:1.75}
+  .pay-btn{
+    display:block;text-align:center;text-decoration:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;
+    padding:14px;border-radius:14px;font-weight:700;font-size:15px;
+    box-shadow:0 8px 22px rgba(226,82,44,.26);
+  }
+  .or{display:flex;align-items:center;gap:10px;color:#bfb2a4;font-size:11.5px;margin:19px 0 12px;white-space:nowrap}
+  .or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
+  .code-row{display:flex;gap:8px}
+  .code-row input{
+    flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;
+    padding:12px 13px;font-size:14px;font-family:inherit;outline:none;
+    color:var(--ink);background:#fdfbf8;letter-spacing:.5px;
+  }
+  .code-row input:focus{border-color:#e8b9a6;background:#fff}
+  .code-row button{
+    flex:0 0 auto;border:0;background:var(--ink);color:#fff;border-radius:12px;
+    padding:0 19px;font-size:14px;font-family:inherit;cursor:pointer;
+  }
+  .tip{margin:13px 0 0;font-size:11.5px;color:var(--faint);line-height:1.7}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));
+    transform:translate(-50%,12px);z-index:99;pointer-events:none;
+    background:rgba(36,31,26,.93);color:#fff;padding:9px 19px;
+    border-radius:999px;font-size:13px;opacity:0;transition:.25s;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header>
+    <div class="brand">开口有数</div>
+    <p class="tagline">说不出口的话，这里都有标准答案</p>
+    <div class="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜场景或关键词，比如：拒绝借钱" autocomplete="off">
+    </div>
+  </header>
+
+  <nav class="scenes" id="scenes"></nav>
+
+  <section class="filters">
+    <div class="filter-row">
+      <span class="filter-label">对象</span>
+      <div class="chips" id="chipsTo"></div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">语气</span>
+      <div class="chips" id="chipsTone"></div>
+    </div>
+  </section>
+
+  <div class="meta">
+    <span id="count">—</span>
+    <div class="meta-actions">
+      <button class="mini" id="btnFav">♥ 收藏</button>
+      <button class="mini" id="btnLucky">🎲 手气不错</button>
+    </div>
+  </div>
+
+  <main id="list"></main>
+
+  <div class="foot">
+    每条都可以直接复制到微信发出<br>
+    一次解锁，永久使用，后续新增场景免费更新
+  </div>
+</div>
+
+<!-- 底部支付条 -->
+<div class="bar">
+  <div class="bar-in">
+    <div class="bar-info">
+      <div class="bar-line" id="barLine">正在加载…</div>
+      <div class="progress"><i id="barProgress"></i></div>
+    </div>
+    <button class="buy" id="btnUnlock">¥1 解锁全部</button>
+  </div>
+</div>
+
+<!-- 解锁弹窗 -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button class="modal-x" data-close="1" aria-label="关闭">×</button>
+    <div class="badge">¥1</div>
+    <h3 id="modalTitle">解锁全部 119 条话术</h3>
+    <p class="desc">
+      一次付费，永久使用。<br>
+      覆盖 10 个场景、8 种对象、6 种语气，后续新增内容免费更新。
+    </p>
+    <a class="pay-btn" id="payBtn" href="#" target="_blank" rel="noopener">去支付 ¥1</a>
+    <div class="or">支付后你会收到一串兑换码</div>
+    <div class="code-row">
+      <input id="codeInput" placeholder="输入兑换码，如 HS001-A1B2" autocomplete="off" spellcheck="false">
+      <button id="codeBtn">兑换</button>
+    </div>
+    <p class="tip" id="modalTip">兑换码一次输入，永久保存在本机。换设备可用同一个码重新兑换。</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   配置区 —— 部署前只需要改这里
+   ============================================================ */
+const CONFIG = {
+  // 【收款链接】把引号里换成你的商品链接。
+  // 例：payUrl: 'https://mbd.pub/o/你的商品名',
+  // 还没开收款账号就先留空，不影响使用，只是点支付会提示"还没配置"。
+  payUrl: '',
+
+  // 【显示的价格】涨价就改成 '¥3'、'¥6' 之类。
+  priceLabel: '¥1',
+
+  // 【联系方式】填微信号或邮箱，用户兑换失败时会看到。
+  contact: ''
+};
+
+/* ============================================================
+   话术数据
+   格式：[ 场景, 对象, 语气, 正文 ]
+   ============================================================ */
+const SCENES = [
+  { k:'work',    n:'职场沟通',   e:'💼' },
+  { k:'refuse',  n:'拒绝与边界', e:'🛡️' },
+  { k:'sorry',   n:'道歉与化解', e:'🤝' },
+  { k:'love',    n:'情侣与暧昧', e:'💗' },
+  { k:'family',  n:'亲戚与长辈', e:'🏮' },
+  { k:'social',  n:'社交应酬',   e:'🥂' },
+  { k:'school',  n:'家校沟通',   e:'🎒' },
+  { k:'sales',   n:'销售与催款', e:'📈' },
+  { k:'moments', n:'朋友圈文案', e:'📷' },
+  { k:'bless',   n:'祝福与红包', e:'🎁' }
+];
+
+const TONES = ['得体','正式','温柔','幽默','强硬','撒娇'];
+const TARGETS = ['领导','同事','客户','朋友','伴侣','家人','长辈','亲戚','老师','家长','陌生人'];
+
+const RAW = [
+  /* ---------- 职场沟通 ---------- */
+  ['work','领导','得体','应该的，这次多亏您在前面把方向定下来，我后面收尾就顺多了。'],
+  ['work','领导','正式','我拆了一下：核心部分周三给您初版，两个细节周四补上。您看这个节奏可以吗？'],
+  ['work','领导','得体','可以。我先把手上这版交付掉，新任务今晚给您一版思路，明早推进，您看行吗？'],
+  ['work','领导','正式','X总，我明天上午想请半天假处理家里的事。手头的X已经提前完成，有急事您随时打我电话。'],
+  ['work','领导','正式','有个情况先跟您同步：A环节比预期慢了两天，原因已经定位在供应商。我准备了两个备选方案，下午三点前给您结论。'],
+  ['work','同事','得体','这块之前是B在跟，我手上没有完整资料。我先跟他同步确认一下，再给您答复，行吗？'],
+  ['work','同事','得体','今晚我这边实在排满了。明天上午我帮你把最急的那部分过一遍，可以吗？'],
+  ['work','客户','正式','这个价格我们已经把能给的空间都给到了。这样，我帮您申请一年免费维护，价格上确实动不了，您看能不能接受？'],
+  ['work','客户','正式','非常抱歉给您添麻烦了。我现在就查，十分钟内给您明确答复，期间有任何问题直接打我电话。'],
+  ['work','同事','得体','这个方案是我们一起磨出来的，我负责X部分，他负责Y部分，整体效果确实不错。'],
+  ['work','领导','得体','您说得对，这块是我考虑不周。我回去马上改，明天中午前把新版本发您。'],
+  ['work','领导','正式','我想跟您聊一下我的情况。这一年我负责了X和Y，把A指标从XX做到XX。我希望薪资能调整到X，想听听您的看法。'],
+  ['work','同事','得体','打扰一下，X那个节点今天下班前能给我吗？我这边要接着往下排，怕耽误整体时间。'],
+  ['work','领导','得体','这个会我可能不是必需角色。能不能把结论同步给我？需要我配合的部分我单独跟进。'],
+  ['work','领导','正式','感谢这几年的培养。我因为个人规划有些调整，想跟您聊聊后续交接，我会把手上的事都整理清楚。'],
+
+  /* ---------- 拒绝与边界 ---------- */
+  ['refuse','朋友','温柔','真不巧，我最近刚把钱定出去了，手头确实腾不出来。别的事能帮上忙你尽管说。'],
+  ['refuse','朋友','得体','车最近有点小毛病，保险也快到期了，不太敢借人开，怕出问题耽误你的事。'],
+  ['refuse','亲戚','得体','叔，我这边房贷压着，实在没余力。您要是着急，我帮您问问还有没有别的渠道？'],
+  ['refuse','朋友','得体','这个我平时是接单做的。朋友的话我给你成本价，白做我这边确实不太行，你理解一下。'],
+  ['refuse','陌生人','得体','真不是不给面子，我今天开车来的，还吃了药。我以茶代酒，这杯我干了。'],
+  ['refuse','陌生人','得体','谢谢您，我这边暂时不需要，有需要我再找您。'],
+  ['refuse','同事','得体','这个我真不敢，被查到咱俩都麻烦。要不你直接跟主管说一声？'],
+  ['refuse','长辈','温柔','谢谢阿姨想着我，我最近确实没这个心思，等工作稳定点再说吧。'],
+  ['refuse','朋友','幽默','这次我就不凑了，最近在控制开销，你们玩得开心。'],
+  ['refuse','领导','得体','周日家里有个安排，实在走不开。周六我可以加一天把这部分赶出来，您看行吗？'],
+  ['refuse','同事','幽默','就那样，够花不够存的，哈哈。你呢，最近怎么样？'],
+  ['refuse','长辈','幽默','养一个已经把我们俩累够呛了，先把这个养好再说吧。'],
+  ['refuse','朋友','得体','这个我不太方便发朋友圈，工作号上人太杂了，你别介意哈。'],
+  ['refuse','亲戚','得体','家里最近实在挤，怕怠慢了您。我在附近给您订个酒店，条件比家里好，我送您过去。'],
+  ['refuse','朋友','得体','那个XX你用完方便的话给我放回原位哈，我这两天要用。'],
+  ['refuse','客户','得体','这个问题挺关键的，我可以先给您说个大概方向。要具体方案的话，得走正式的合作流程，您理解。'],
+
+  /* ---------- 道歉与化解 ---------- */
+  ['sorry','朋友','得体','对不起，路上出了点状况，让你久等了。这顿我请。'],
+  ['sorry','朋友','温柔','刚才那句话我说得不对，是我考虑不周，你别往心里去。'],
+  ['sorry','伴侣','撒娇','是我疏忽了，这个不该忘。今晚我订了位子补上，罚我洗一个月碗。'],
+  ['sorry','伴侣','温柔','我刚刚语气重了，不是针对你，是我自己情绪没处理好。我们好好说，行吗？'],
+  ['sorry','领导','正式','这次是我的问题。影响范围我已经查清楚，补救方案也做好了，损失我来承担。'],
+  ['sorry','朋友','得体','是我误会你了，先入为主了，对不起。这事我请你吃饭赔罪。'],
+  ['sorry','朋友','得体','临时有事放了你的鸽子，是我不对。你定时间，我这次一定到。'],
+  ['sorry','同事','得体','我昨天答应得太快了，回去一想确实做不到。与其到时候耽误你，不如现在说清楚，抱歉。'],
+  ['sorry','家人','温柔','妈，刚刚我态度不好，是我急了。你说的我都听着呢。'],
+  ['sorry','同事','得体','刚才那句话欠考虑，给大家添堵了，我撤回一下，抱歉。'],
+  ['sorry','朋友','温柔','抱歉才看到，这两天消息太多刷过去了。你说的事我记着了，现在看还来得及吗？'],
+
+  /* ---------- 情侣与暧昧 ---------- */
+  ['love','伴侣','温柔','跟你待着的时候，我总觉得时间过得太快。我想认真问一句：要不要试试，跟我在一起？'],
+  ['love','朋友','温柔','谢谢你这么说，我挺感动的。但我对你更多是朋友的感觉，不想耽误你，也不想骗你。'],
+  ['love','伴侣','撒娇','还在生气吗？我先低头。晚上想吃什么，我去买。'],
+  ['love','伴侣','幽默','那我替你选：火锅，微辣，加一份毛肚。不满意你可以反驳我。'],
+  ['love','伴侣','温柔','今天路过一家店，第一反应是你会喜欢。什么时候有空，我过去找你。'],
+  ['love','伴侣','撒娇','我承认我有点小吃醋，但你不用哄我，我就是想让你知道。'],
+  ['love','伴侣','温柔','这段时间我很认真，也很开心。但我们都清楚，再走下去对彼此都是消耗。谢谢你，真的。'],
+  ['love','伴侣','幽默','爱。不然我不会大晚上跑这么远，就为给你送一碗面。'],
+  ['love','伴侣','温柔','我不想赢这场架，我想跟你好好过。要不我们先抱一下，再接着说？'],
+  ['love','伴侣','温柔','我挺喜欢你的，但我希望我们慢一点，这样我会更安心。'],
+  ['love','伴侣','温柔','知道你在忙，不用急着回。忙完记得吃饭。'],
+  ['love','伴侣','得体','我不想逼你，但也不想一直猜。你给我一个明确的态度就好，什么结果我都能接受。'],
+
+  /* ---------- 亲戚与长辈 ---------- */
+  ['family','长辈','幽默','在处呢，缘分这事急不来。您有合适的也帮我留意着，我这人听劝。'],
+  ['family','长辈','幽默','在计划了在计划了。您先把身体养好，将来还得靠您带呢。'],
+  ['family','亲戚','得体','表哥确实厉害，我这人笨，慢慢来吧。'],
+  ['family','亲戚','得体','够吃够用，比上不足比下有余，挺好的。'],
+  ['family','长辈','温柔','那我就收下了。您别总惦记我们，自己也多买点好吃的。'],
+  ['family','亲戚','得体','谢谢您费心，这机会挺好的。但我现在这份工作刚上手，想先做出点样子来。'],
+  ['family','长辈','温柔','这个我查了下，好像不太准，您别信。以后看到这种您先发我，我帮您看看。'],
+  ['family','长辈','得体','祝您身体健康，新的一年顺顺利利。我干了，您随意。'],
+  ['family','亲戚','得体','人挺好的，对我也好，别的慢慢来吧。'],
+  ['family','长辈','得体','谢谢您惦记。我这边有个在接触的，先看看，成不成不耽误您再帮我留意。'],
+  ['family','长辈','温柔','您说的我记着了。现在医生都建议这样弄，咱们按医生说的来，您帮我盯着点。'],
+  ['family','亲戚','强硬','上次那笔还没动静呢。等那笔清了，咱们再说新的，行吗？'],
+
+  /* ---------- 社交应酬 ---------- */
+  ['social','陌生人','得体','没关系，那我们有缘再见。'],
+  ['social','朋友','得体','好久没联系了，冒昧打扰。是这样，我这边遇到个事想请教你……不方便也没关系，先谢谢了。'],
+  ['social','朋友','得体','今天实在有点累，改天我约你，好好聊。'],
+  ['social','朋友','幽默','谢谢，你这么说我可要当真了。'],
+  ['social','陌生人','得体','刚听你说到X，我最近也正好在弄这个，你当时是怎么处理的？'],
+  ['social','陌生人','得体','我这边还有点事，先走一步。今天很高兴认识大家，下次我做东。'],
+  ['social','朋友','得体','谢谢想着我，我这边暂时用不上，有需要我找你。'],
+  ['social','同事','得体','我了解得还不够全面，先不急着下结论，等我弄清楚再跟大家同步。'],
+  ['social','朋友','幽默','照片我留着自己看哈，我不太习惯发朋友圈。'],
+  ['social','陌生人','幽默','在排队呢，前面人太多。'],
+  ['social','陌生人','强硬','真喝不了了。您要是再劝，我今晚就得麻烦您送我回家了。'],
+
+  /* ---------- 家校沟通 ---------- */
+  ['school','家长','得体','孩子整体挺努力的，这次主要是X这块没掌握牢。我们一起盯两周：我这边多给他练，家里您帮着看看作业就行。'],
+  ['school','家长','得体','我理解您的想法。我先观察一周他的课堂状态，如果确实影响学习，我再调整，您看行吗？'],
+  ['school','老师','得体','谢谢您告诉我，回家我会跟他好好谈。具体是哪方面，您方便多说两句吗？'],
+  ['school','老师','得体','收到，谢谢老师，辛苦您了。'],
+  ['school','家长','得体','您的心意我领了，这个真不能收。孩子好好学习，就是给我最好的礼物。'],
+  ['school','家长','得体','这次确实布置得多了点，我明天调整一下。您孩子一般写到几点？我了解一下情况。'],
+  ['school','家长','得体','孩子之间的事，我们先弄清楚经过，别急着下定论。方便的话约个时间，让孩子当面说说？'],
+  ['school','老师','得体','好的，我下午请假过去。您方便的时候先跟我说说大概是什么情况？'],
+  ['school','家长','得体','有事您直接在群里说，或者打我电话就行，我看到都会回。'],
+  ['school','家长','得体','我尽量多关注他，但班里孩子多，怕顾此失彼。咱们一起想办法，效果会更好。'],
+
+  /* ---------- 销售与催款 ---------- */
+  ['sales','客户','正式','王总，跟您确认下X月那笔款。财务这边在催对账，您看这周方便安排吗？'],
+  ['sales','客户','强硬','王总，这笔款已经超期两个月了，我这边不好跟公司交代。今天能给个明确时间吗？'],
+  ['sales','客户','得体','理解，这种决定是要慎重。您主要还在顾虑哪一块——价格、效果还是周期？我针对性地给您说说。'],
+  ['sales','客户','得体','贵在哪我给您拆开讲：这部分是……，这部分是……。您要是预算紧，我给您配个基础版，效果打个八折，价格能下来三成。'],
+  ['sales','客户','得体','您的诉求我记下了。我先帮您把问题解决，如果确实解决不了，退款我帮您申请，不会让您为难。'],
+  ['sales','客户','正式','非常抱歉给您带来不好的体验。这个问题我已经记录并反馈，24小时内给您答复。'],
+  ['sales','客户','得体','这个确实超出我们的服务范围了，我给您解释一下原因……您看这样处理行不行？'],
+  ['sales','客户','得体','王总，怕您忙忘了，提醒一下：方案上周发您邮箱了。您看哪天方便，我电话跟您过一遍，十分钟。'],
+  ['sales','客户','得体','王总，好久没联系，不是来推销的。就是想问问上次那套用得怎么样，有没有卡壳的地方。'],
+  ['sales','客户','正式','跟您提前说一声，下个月起价格会有调整。您是老客户，我给您保留现在的价格到年底。'],
+
+  /* ---------- 朋友圈文案 ---------- */
+  ['moments','朋友','幽默','今天的月亮，是我下班路上唯一的同事。'],
+  ['moments','朋友','幽默','把闹钟关了三天，世界居然没塌。'],
+  ['moments','朋友','温柔','又长了一岁，愿望还是那几个：家人健康，钱包鼓一点，别太累。'],
+  ['moments','朋友','幽默','换了个地方继续搬砖，这次砖稍微好看一点。'],
+  ['moments','朋友','幽默','人类幼崽今日份可爱已超标，请查收。'],
+  ['moments','朋友','幽默','今天少吃了一口，明天就能多活一天——我编的，但我信。'],
+  ['moments','朋友','温柔','被人惦记的感觉真好，谢谢你还记得。'],
+  ['moments','朋友','得体','新的一年，愿所求皆如愿，所行化坦途。'],
+  ['moments','朋友','温柔','有些告别没有声音，但会一直响。'],
+  ['moments','朋友','幽默','周末的意义，就是可以理直气壮地什么都不干。'],
+
+  /* ---------- 祝福与红包 ---------- */
+  ['bless','领导','得体','X总，新年好！感谢您这一年的提携，祝您和家人身体健康、万事顺遂。'],
+  ['bless','长辈','温柔','爷爷奶奶新年好，祝您二老身体硬朗，天天开心，我们常回来看您。'],
+  ['bless','朋友','温柔','祝你们新婚快乐，往后余生，风雪是你，平淡是你，清贫也是你，荣华也是你。'],
+  ['bless','朋友','温柔','恭喜恭喜！小小的人儿，大大的福气，愿他一生平安喜乐。'],
+  ['bless','同事','得体','实至名归，恭喜！以后多带带我们。'],
+  ['bless','朋友','得体','开业大吉！生意兴隆，日进斗金，回头我带人去捧场。'],
+  ['bless','朋友','得体','新家真好，恭喜乔迁之喜，日子越过越红火。'],
+  ['bless','朋友','幽默','生日快乐！愿你今年想要什么有什么，想不干什么就不干什么。'],
+  ['bless','长辈','温柔','祝您生日快乐，身体康健。我们都好好的，就是给您最好的礼物。'],
+  ['bless','朋友','温柔','听说你住院了，别慌，先把身体养好，工作的事有人顶着。需要什么随时说。'],
+  ['bless','朋友','温柔','节哀。他这一生辛苦，如今歇下了。有需要帮忙的，你别客气。'],
+  ['bless','朋友','得体','一点心意，新年快乐，平安喜乐。']
+];
+
+/* ============================================================
+   数据装配
+   ============================================================ */
+const SCENE_MAP = {};
+SCENES.forEach(s => SCENE_MAP[s.k] = s);
+
+const FREE_PER_SCENE = 5;   // 每个场景免费开放前 5 条，共约 50 条
+
+const ITEMS = (function () {
+  const counter = {};
+  return RAW.map(function (r, i) {
+    counter[r[0]] = (counter[r[0]] || 0) + 1;
+    return {
+      id: i,
+      scene: r[0],
+      sceneName: SCENE_MAP[r[0]] ? SCENE_MAP[r[0]].n : r[0],
+      target: r[1],
+      tone: r[2],
+      text: r[3],
+      free: counter[r[0]] <= FREE_PER_SCENE
+    };
+  });
+})();
+
+const TOTAL = ITEMS.length;
+
+/* ============================================================
+   状态
+   ============================================================ */
+const state = { scene:'all', to:'all', tone:'all', q:'', favOnly:false };
+
+let unlocked = localStorage.getItem('kh_unlock') === '1';
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem('kh_fav') || '[]'); } catch (e) { favs = []; }
+if (!Array.isArray(favs)) favs = [];
+
+const $ = id => document.getElementById(id);
+
+/* ============================================================
+   解锁码
+   说明：这是一套可无限发码的校验算法，不是加密。
+   在浏览器控制台运行 __genCodes(20) 可以批量生成。
+   ============================================================ */
+const SALT = 'khyoushu-2026';
+
+function fnv(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function makeCode(n) {
+  const head = n.toString(36).toUpperCase().padStart(3, '0');
+  const body = (fnv(SALT + ':' + n) % 1679616).toString(36).toUpperCase().padStart(4, '0');
+  return 'HS' + head + '-' + body;
+}
+
+function verifyCode(raw) {
+  const s = String(raw || '').toUpperCase().replace(/[\s\-_]/g, '');
+  const m = /^HS([0-9A-Z]{3})([0-9A-Z]{4})$/.exec(s);
+  if (!m) return false;
+  const n = parseInt(m[1], 36);
+  if (!(n >= 1 && n <= 46655)) return false;
+  return makeCode(n).replace('-', '') === 'HS' + m[1] + m[2];
+}
+
+window.__genCodes = function (count, start) {
+  count = count || 20; start = start || 1;
+  const out = [];
+  for (let i = 0; i < count; i++) out.push(makeCode(start + i));
+  return out;
+};
+
+/* ============================================================
+   工具
+   ============================================================ */
+let toastTimer = null;
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { document.execCommand('copy'); } catch (e2) {}
+    ta.remove();
+  }
+  toast('已复制，去粘贴吧');
+}
+
+const isFree = item => item.free || unlocked;
+
+/* ============================================================
+   渲染：场景条 / 筛选条（只建一次，之后只切 class）
+   ============================================================ */
+function buildScenes() {
+  const box = $('scenes');
+  const frag = document.createDocumentFragment();
+  const all = document.createElement('button');
+  all.className = 'scene-chip on';
+  all.dataset.scene = 'all';
+  all.textContent = '全部';
+  frag.appendChild(all);
+  SCENES.forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'scene-chip';
+    b.dataset.scene = s.k;
+    b.textContent = s.e + ' ' + s.n;
+    frag.appendChild(b);
+  });
+  box.appendChild(frag);
+}
+
+function buildChips(boxId, values, group) {
+  const box = $(boxId);
+  const frag = document.createDocumentFragment();
+  ['全部'].concat(values).forEach(v => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (v === '全部' ? ' on' : '');
+    b.dataset.group = group;
+    b.dataset.value = v === '全部' ? 'all' : v;
+    b.textContent = v;
+    frag.appendChild(b);
+  });
+  box.appendChild(frag);
+}
+
+function syncChips() {
+  document.querySelectorAll('#chipsTo .chip').forEach(b => {
+    b.classList.toggle('on', b.dataset.value === state.to);
+  });
+  document.querySelectorAll('#chipsTone .chip').forEach(b => {
+    b.classList.toggle('on', b.dataset.value === state.tone);
+  });
+  document.querySelectorAll('#scenes .scene-chip').forEach(b => {
+    b.classList.toggle('on', b.dataset.scene === state.scene);
+  });
+}
+
+/* ============================================================
+   过滤 + 列表渲染
+   ============================================================ */
+function getList() {
+  const q = state.q.trim().toLowerCase();
+  return ITEMS.filter(it => {
+    if (state.scene !== 'all' && it.scene !== state.scene) return false;
+    if (state.to !== 'all' && it.target !== state.to) return false;
+    if (state.tone !== 'all' && it.tone !== state.tone) return false;
+    if (state.favOnly && favs.indexOf(it.id) === -1) return false;
+    if (q) {
+      const hay = (it.text + ' ' + it.sceneName + ' ' + it.target + ' ' + it.tone).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function renderList() {
+  const list = getList();
+  const box = $('list');
+
+  $('count').textContent = '找到 ' + list.length + ' 条';
+
+  if (!list.length) {
+    box.innerHTML = '<div class="empty"><b>🍃</b>这个组合下还没有话术<br>换个对象或语气试试</div>';
+    return;
+  }
+
+  const html = list.map(it => {
+    const locked = !isFree(it);
+    const fav = favs.indexOf(it.id) !== -1;
+    if (locked) {
+      return '' +
+        '<article class="card locked" data-id="' + it.id + '">' +
+          '<div class="tags">' +
+            '<span class="tag scene">' + esc(it.sceneName) + '</span>' +
+            '<span class="tag">' + esc(it.target) + '</span>' +
+            '<span class="tag">' + esc(it.tone) + '</span>' +
+          '</div>' +
+          '<p class="txt">' + esc(it.text) + '</p>' +
+          '<div class="lockmask"><button class="lockbtn" data-act="unlock">🔒 解锁查看</button></div>' +
+        '</article>';
+    }
+    return '' +
+      '<article class="card" data-id="' + it.id + '">' +
+        '<div class="tags">' +
+          '<span class="tag scene">' + esc(it.sceneName) + '</span>' +
+          '<span class="tag">' + esc(it.target) + '</span>' +
+          '<span class="tag">' + esc(it.tone) + '</span>' +
+        '</div>' +
+        '<p class="txt">' + esc(it.text) + '</p>' +
+        '<div class="card-bot">' +
+          '<button class="heart' + (fav ? ' on' : '') + '" data-act="fav" aria-label="收藏">♥</button>' +
+          '<button class="copy" data-act="copy">复制</button>' +
+        '</div>' +
+      '</article>';
+  }).join('');
+
+  box.innerHTML = html;
+}
+
+/* ============================================================
+   底部条
+   ============================================================ */
+function renderBar() {
+  const freeCount = ITEMS.filter(i => isFree(i)).length;
+  const pct = Math.round(freeCount / TOTAL * 100);
+  $('barProgress').style.width = pct + '%';
+
+  const btn = $('btnUnlock');
+  if (unlocked) {
+    $('barLine').innerHTML = '✅ 已解锁全部 <b>' + TOTAL + '</b> 条 · 感谢支持';
+    if (btn) btn.outerHTML = '<div class="done">已全部解锁</div>';
+  } else {
+    $('barLine').innerHTML = '已解锁 <b>' + freeCount + ' / ' + TOTAL + '</b> 条';
+    if (btn) btn.textContent = (CONFIG.priceLabel || '¥1') + ' 解锁全部';
+  }
+}
+
+/* ============================================================
+   解锁流程
+   ============================================================ */
+function openModal() {
+  $('modal').classList.add('show');
+  setTimeout(() => $('codeInput').focus(), 260);
+}
+
+function closeModal() {
+  $('modal').classList.remove('show');
+}
+
+function applyUnlock() {
+  unlocked = true;
+  localStorage.setItem('kh_unlock', '1');
+  closeModal();
+  renderList();
+  renderBar();
+  toast('解锁成功，全部 119 条已开放 🎉');
+}
+
+function tryRedeem() {
+  const val = $('codeInput').value;
+  if (!val.trim()) { toast('先输入兑换码'); return; }
+  if (verifyCode(val)) {
+    applyUnlock();
+  } else {
+    toast('兑换码不对，检查一下大小写或联系我');
+    $('modalTip').textContent = CONFIG.contact
+      ? '兑换码不对？可以直接联系我：' + CONFIG.contact
+      : '兑换码不对？检查一下有没有漏字符，或联系卖家补发。';
+  }
+}
+
+/* ============================================================
+   事件绑定
+   ============================================================ */
+function bindEvents() {
+  // 场景
+  $('scenes').addEventListener('click', e => {
+    const b = e.target.closest('[data-scene]');
+    if (!b) return;
+    state.scene = b.dataset.scene;
+    syncChips();
+    renderList();
+  });
+
+  // 对象 / 语气
+  document.querySelector('.filters').addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    if (b.dataset.group === 'to') state.to = b.dataset.value;
+    else state.tone = b.dataset.value;
+    syncChips();
+    renderList();
+  });
+
+  // 搜索
+  $('q').addEventListener('input', e => {
+    state.q = e.target.value;
+    renderList();
+  });
+
+  // 收藏筛选
+  $('btnFav').addEventListener('click', e => {
+    state.favOnly = !state.favOnly;
+    e.currentTarget.classList.toggle('on', state.favOnly);
+    renderList();
+  });
+
+  // 手气不错
+  $('btnLucky').addEventListener('click', () => {
+    const list = getList();
+    if (!list.length) { toast('先选一个场景吧'); return; }
+    const pool = list.filter(isFree);
+    const pool2 = pool.length ? pool : list;
+    const pick = pool2[Math.floor(Math.random() * pool2.length)];
+    const el = document.querySelector('.card[data-id="' + pick.id + '"]');
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.remove('flash');
+    void el.offsetWidth;
+    el.classList.add('flash');
+  });
+
+  // 卡片操作
+  $('list').addEventListener('click', e => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) return;
+    const card = btn.closest('.card');
+    if (!card) return;
+    const id = Number(card.dataset.id);
+    const item = ITEMS[id];
+    const act = btn.dataset.act;
+
+    if (act === 'unlock') { openModal(); return; }
+    if (!isFree(item)) { openModal(); return; }
+
+    if (act === 'copy') {
+      copyText(item.text);
+    } else if (act === 'fav') {
+      const idx = favs.indexOf(id);
+      if (idx === -1) { favs.push(id); btn.classList.add('on'); toast('已收藏'); }
+      else { favs.splice(idx, 1); btn.classList.remove('on'); toast('已取消收藏'); }
+      localStorage.setItem('kh_fav', JSON.stringify(favs));
+    }
+  });
+
+  // 支付条
+  $('btnUnlock').addEventListener('click', openModal);
+
+  // 弹窗
+  $('modal').addEventListener('click', e => {
+    if (e.target === $('modal') || e.target.dataset.close) closeModal();
+  });
+  $('codeBtn').addEventListener('click', tryRedeem);
+  $('codeInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') tryRedeem();
+  });
+
+  // 支付链接
+  const pay = $('payBtn');
+  pay.addEventListener('click', e => {
+    if (!CONFIG.payUrl) {
+      e.preventDefault();
+      toast('卖家还没配置支付链接');
+      return;
+    }
+    pay.href = CONFIG.payUrl;
+  });
+}
+
+/* ============================================================
+   启动
+   ============================================================ */
+function applyConfig() {
+  const p = CONFIG.priceLabel || '¥1';
+  const btn = document.getElementById('btnUnlock');
+  if (btn) btn.textContent = p + ' 解锁全部';
+  const badge = document.querySelector('.badge');
+  if (badge) badge.textContent = p;
+  const pay = document.getElementById('payBtn');
+  if (pay) pay.textContent = '去支付 ' + p;
+  const title = document.getElementById('modalTitle');
+  if (title) title.textContent = '解锁全部 ' + TOTAL + ' 条话术';
+}
+
+(function init() {
+  // URL 带兑换码自动解锁：?code=HS001-A1B2
+  try {
+    const code = new URLSearchParams(location.search).get('code');
+    if (code && verifyCode(code)) {
+      unlocked = true;
+      localStorage.setItem('kh_unlock', '1');
+    }
+  } catch (e) {}
+
+  applyConfig();
+  buildScenes();
+  buildChips('chipsTo', TARGETS, 'to');
+  buildChips('chipsTone', TONES, 'tone');
+  bindEvents();
+  renderList();
+  renderBar();
+})();
+</script>
+</body>
+</html>
